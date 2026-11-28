@@ -1,0 +1,7 @@
+# Netlify: proxy the API to Render (same origin → the admin cookie works, no CORS).
+# Replace RENDER_URL with your Render service URL, e.g. https://dojana-api.onrender.com
+/api/*         RENDER_URL/api/:splat   200
+/sitemap.xml   RENDER_URL/sitemap.xml  200
+
+# SPA fallback
+/*             /index.html             200

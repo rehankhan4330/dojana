@@ -50,13 +50,28 @@
    Base
    ============================================================ */
 @layer base {
+  /* Light only: the brand colours never change with the device/browser dark mode. */
+  :root {
+    color-scheme: only light;
+  }
   html {
     -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
     scroll-behavior: smooth;
   }
-  body {
+  html,
+  body,
+  #root {
     background: var(--color-cream);
     color: var(--color-ink);
+  }
+  input,
+  textarea,
+  select,
+  button {
+    color-scheme: only light;
+  }
+  body {
     font-family: var(--font-sans);
     font-size: 16px;
     line-height: 1.55;
@@ -177,12 +192,12 @@
   }
   /* C) GLASS (solid fallback first) */
   .glass {
-    background: rgba(251, 247, 236, 0.96);
+    background: var(--color-paper);
     border: 1px solid rgba(255, 255, 255, 0.75);
     box-shadow: 0 12px 34px -18px rgba(10, 15, 44, 0.35);
   }
   .glass-dark {
-    background: rgba(26, 33, 80, 0.94);
+    background: var(--color-navy);
     border: 1px solid rgba(255, 255, 255, 0.22);
     box-shadow: 0 12px 34px -18px rgba(10, 15, 44, 0.5);
   }
